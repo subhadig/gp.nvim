@@ -81,7 +81,7 @@ local config = {
 	curl_params = {},
 
 	-- log file location
-	log_file = vim.fn.stdpath("log"):gsub("/$", "") .. "/gp.nvim.log",
+	log_file = vim.fn.stdpath("cache"):gsub("/$", "") .. "/log/gp.nvim.log",
 	-- write sensitive data to log file for	debugging purposes (like api keys)
 	log_sensitive = false,
 

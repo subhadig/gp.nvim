@@ -133,7 +133,8 @@ end
 ---@param buf number # buffer number
 ---@return string # returns filetype of specified buffer
 _H.get_filetype = function(buf)
-	return vim.api.nvim_get_option_value("filetype", { buf = buf })
+	--return vim.api.nvim_get_option_value("filetype", { buf = buf })
+	return vim.api.nvim_buf_get_option(buf, "filetype")
 end
 
 ---@param line number # line number
@@ -197,7 +198,9 @@ _H.undojoin = function(buf)
 	if not buf or not vim.api.nvim_buf_is_loaded(buf) then
 		return
 	end
-	local status, result = pcall(vim.cmd.undojoin)
+	local status, result = pcall(function()
+        vim.cmd('undojoin')
+    end)
 	if not status then
 		if result:match("E790") then
 			return

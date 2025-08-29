@@ -2022,7 +2022,8 @@ M.Prompt = function(params, target, agent, template, prompt, whisper, callback)
 			})
 
 			local ft = target.filetype or filetype
-			vim.api.nvim_set_option_value("filetype", ft, { buf = buf })
+			--vim.api.nvim_set_option_value("filetype", ft, { buf = buf })
+            vim.api.nvim_buf_get_option(buf, "filetype")
 
 			handler = M.dispatcher.create_handler(buf, win, 0, false, "", cursor)
 		end
